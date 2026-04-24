@@ -34,7 +34,7 @@ class _ChatScreenState extends State<ChatScreen> {
 
     controller.clear();
 
-    final reply = await ApiService.sendMessage(text);
+    final reply = await ApiService.sendMessage(text, messages);
 
     setState(() {
       messages.add({"sender": "bot", "text": reply});

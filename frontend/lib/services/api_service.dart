@@ -30,16 +30,31 @@ class ApiService {
     final data = jsonDecode(res.body);
 
     return List<Map<String, String>>.from(
-      data.map((m) => {"sender": m["sender"], "text": m["content"]}),
+      data.map((m) => {
+            "sender": m["sender"]?.toString() ?? "",
+            "text": m["content"]?.toString() ?? ""
+          }),
     );
   }
 
   // Send message
-  static Future<String> sendMessage(String message) async {
+  static Future<String> sendMessage(String message, List<Map<String, String>> history) async {
+    final formattedHistory = history
+        .where((m) => m["sender"] == "user" || m["sender"] == "bot")
+        .map((m) => {
+              "role": m["sender"] == "user" ? "user" : "model",
+              "text": m["text"] ?? ""
+            })
+        .toList();
+
     final res = await http.post(
       Uri.parse("$baseUrl/chat"),
       headers: {"Content-Type": "application/json"},
-      body: jsonEncode({"persona": "friend", "message": message}),
+      body: jsonEncode({
+        "persona": "friend", 
+        "message": message,
+        "history": formattedHistory
+      }),
     );
 
     final data = jsonDecode(res.body);

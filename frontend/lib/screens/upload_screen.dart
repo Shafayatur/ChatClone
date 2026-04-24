@@ -20,15 +20,24 @@ class _UploadScreenState extends State<UploadScreen> {
       try {
         await ApiService.uploadFile(result.files.single);
 
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (_) => ChatScreen()),
-        );
+        if (mounted) {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => ChatScreen()),
+          );
+        }
       } catch (e) {
         print("Upload error: $e");
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text("Upload failed: $e")),
+          );
+        }
       }
 
-      setState(() => loading = false);
+      if (mounted) {
+        setState(() => loading = false);
+      }
     }
   }
 
