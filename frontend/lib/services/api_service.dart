@@ -30,7 +30,7 @@ class ApiService {
     final data = jsonDecode(res.body);
 
     return List<Map<String, String>>.from(
-      data.map((m) => {
+      data.map((m) => <String, String>{
             "sender": m["sender"]?.toString() ?? "",
             "text": m["content"]?.toString() ?? ""
           }),
